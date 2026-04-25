@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+}
+
+@layer base {
+  ::selection {
+    background: #ff2d6f;
+    color: #000;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-panel border border-line rounded-2xl p-5;
+  }
+  .panel-flat {
+    @apply bg-panel border border-line p-5;
+  }
+  .pill {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest border border-line bg-panel text-ink;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 font-bold uppercase tracking-wide transition active:scale-[0.98];
+  }
+  .btn-loud {
+    @apply btn bg-hot text-black hover:brightness-110 rounded-none;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink border border-line hover:bg-panel rounded-none;
+  }
+  .display {
+    @apply font-extrabold tracking-tightest leading-[0.95];
+  }
+  .display-xl {
+    @apply display text-[clamp(3rem,9vw,7rem)];
+  }
+  .display-lg {
+    @apply display text-[clamp(2rem,5.5vw,4rem)];
+  }
+  .rule {
+    @apply h-px w-full bg-line;
+  }
+  .rule-thick {
+    @apply h-[3px] w-full bg-ink;
+  }
+}
